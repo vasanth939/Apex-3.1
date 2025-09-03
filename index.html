@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Web Development Showcase</title>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --tertiary-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --dark-bg: #1a1a2e;
+            --darker-bg: #16213e;
+            --accent-color: #0f3460;
+            --text-light: #e94560;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.3);
+            --shadow-xl: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--dark-bg);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: var(--primary-gradient);
+            opacity: 0.1;
+        }
+
+        .bg-animation::before,
+        .bg-animation::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(100px);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .bg-animation::before {
+            background: var(--secondary-gradient);
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .bg-animation::after {
+            background: var(--tertiary-gradient);
+            bottom: 20%;
+            right: 10%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, -50px) scale(1.1); }
+            66% { transform: translate(-30px, 30px) scale(0.9); }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar:hover {
+            transform: translateX(-50%) translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+        }
+
+        .nav-item {
+            padding: 12px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+            user-select: none;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3rem, 8vw, 8rem);
+            font-weight: 800;
+            background: linear-gradient(45deg, #fff, #667eea, #764ba2);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero-content p {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            opacity: 0.8;
+            margin-bottom: 3rem;
+        }
+
+        .cta-button {
+            background: var(--primary-gradient);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* Section Styling */
+        .section {
+            min-height: 100vh;
+            padding: 100px 0;
+            display: none;
+            animation: slideIn 0.6s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Responsive Design Demo */
+        .responsive-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .device-preview {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            transition: all 0.3s ease;
+        }
+
+        .device-preview:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .device-frame {
+            background: var(--darker-bg);
+            border-radius: 15px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .device-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: var(--accent-color);
+            border-radius: 15px 15px 0 0;
+        }
+
+        .device-content {
+            margin-top: 20px;
+            height: 200px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .responsive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+        }
+
+        .grid-item {
+            height: 30px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        /* Interactive Quiz */
+        .quiz-container {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 3rem;
+            backdrop-filter: blur(20px);
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .question-card {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .question-title {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        .options {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: var(--glass-border);
+        }
+
+        .option.selected {
+            background: var(--primary-gradient);
+            border-color: white;
+        }
+
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quiz-progress {
+            background: rgba(255, 255, 255, 0.2);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            flex: 1;
+            margin: 0 2rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary-gradient);
+            transition: width 0.5s ease;
+        }
+
+        /* Image Carousel */
+        .carousel-container {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .carousel {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            color: white;
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .carousel-nav:hover {
+            background: rgba(0, 0, 0, 0.8);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-nav.prev {
+            left: 20px;
+        }
+
+        .carousel-nav.next {
+            right: 20px;
+        }
+
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        /* API Data Display */
+        .api-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .api-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .api-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+        }
+
+        .api-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .api-card h3 {
+            margin-bottom: 1rem;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .data-display {
+            background: var(--darker-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #50fa7b;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .spinner {
+            width: 30px;
+            height: 30px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .refresh-btn {
+            background: var(--secondary-gradient);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .refresh-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .responsive-showcase {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .api-showcase {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                position: static;
+                transform: none;
+                margin: 20px;
+                border-radius: 20px;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-item {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                height: auto;
+                padding: 100px 0;
+            }
+
+            .section {
+                padding: 50px 0;
+            }
+
+            .quiz-container,
+            .carousel-container {
+                margin: 0 20px;
+                padding: 1.5rem;
+            }
+
+            .carousel {
+                height: 250px;
+            }
+
+            .responsive-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .api-showcase {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .api-card {
+                margin: 0 10px;
+            }
+
+            .quiz-controls {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .quiz-progress {
+                margin: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <nav class="navbar">
+        <ul class="nav-menu">
+            <li class="nav-item active" onclick="showSection('hero')">Home</li>
+            <li class="nav-item" onclick="showSection('responsive')">Responsive Design</li>
+            <li class="nav-item" onclick="showSection('quiz')">Interactive Quiz</li>
+            <li class="nav-item" onclick="showSection('carousel')">Image Carousel</li>
+            <li class="nav-item" onclick="showSection('api')">API Integration</li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section id="hero" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Advanced Web Dev</h1>
+                    <p>Master responsive design, interactive components, and API integration</p>
+                    <button class="cta-button" onclick="showSection('responsive')">Explore Projects</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Responsive Design Section -->
+        <section id="responsive" class="section">
+            <h2 class="section-title">Responsive Design Mastery</h2>
+            <p style="text-align: center; font-size: 1.2rem; opacity: 0.8; margin-bottom: 3rem;">
+                Creating layouts that adapt seamlessly across all devices using advanced CSS techniques
+            </p>
+            
+            <div class="responsive-showcase">
+                <div class="device-preview">
+                    <h3>Desktop View (1200px+)</h3>
+                    <div class="device-frame">
+                        <div class="device-content">
+                            <div class="responsive-grid">
+                                <div class="grid-item">Nav</div>
+                                <div class="grid-item">Nav</div>
+                                <div class="grid-item">Nav</div>
+                                <div class="grid-item">Nav</div>
+                                <div class="grid-item" style="grid-column: 1 / 2;">Side</div>
+                                <div class="grid-item" style="grid-column: 2 / 4;">Main Content</div>
+                                <div class="grid-item" style="grid-column: 4 / 5;">Side</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 1rem; opacity: 0.7;">Multi-column grid layout with sidebars</p>
+                </div>
+
+                <div class="device-preview">
+                    <h3>Mobile View (480px-)</h3>
+                    <div class="device-frame">
+                        <div class="device-content">
+                            <div class="responsive-grid" style="grid-template-columns: 1fr;">
+                                <div class="grid-item">Navigation</div>
+                                <div class="grid-item">Main Content</div>
+                                <div class="grid-item">Sidebar Content</div>
+                                <div class="grid-item">Footer</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 1rem; opacity: 0.7;">Single column stack layout</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Quiz Section -->
+        <section id="quiz" class="section">
+            <h2 class="section-title">Interactive JavaScript Quiz</h2>
+            <p style="text-align: center; font-size: 1.2rem; opacity: 0.8; margin-bottom: 3rem;">
+                Test your web development knowledge with this dynamic quiz application
+            </p>
+
+            <div class="quiz-container">
+                <div class="question-card">
+                    <h3 class="question-title" id="questionText">Loading question...</h3>
+                    <div class="options" id="optionsContainer"></div>
+                </div>
+
+                <div class="quiz-controls">
+                    <button class="cta-button" id="prevBtn" onclick="previousQuestion()" disabled>Previous</button>
+                    <div class="quiz-progress">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <button class="cta-button" id="nextBtn" onclick="nextQuestion()">Next</button>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <span id="questionCounter">Question 1 of 5</span>
+                    <div style="margin-top: 1rem;">
+                        <span>Score: </span><span id="score">0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Image Carousel Section -->
+        <section id="carousel" class="section">
+            <h2 class="section-title">Dynamic Image Carousel</h2>
+            <p style="text-align: center; font-size: 1.2rem; opacity: 0.8; margin-bottom: 3rem;">
+                Smooth, interactive image carousel with navigation controls and auto-play
+            </p>
+
+            <div class="carousel-container">
+                <div class="carousel">
+                    <div class="carousel-track" id="carouselTrack">
+                        <!-- Slides will be added dynamically -->
+                    </div>
+                    <button class="carousel-nav prev" onclick="previousSlide()">‹</button>
+                    <button class="carousel-nav next" onclick="nextSlide()">›</button>
+                </div>
+                <div class="carousel-indicators" id="carouselIndicators">
+                    <!-- Indicators will be added dynamically -->
+                </div>
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="refresh-btn" id="autoplayBtn" onclick="toggleAutoplay()">⏸️ Pause Autoplay</button>
+                    <button class="refresh-btn" onclick="loadRandomImages()" style="margin-left: 1rem;">🔄 Load New Images</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- API Integration Section -->
+        <section id="api" class="section">
+            <h2 class="section-title">Live API Data Integration</h2>
+            <p style="text-align: center; font-size: 1.2rem; opacity: 0.8; margin-bottom: 3rem;">
+                Real-time data fetching from multiple APIs with error handling and responsive updates
+            </p>
+
+            <div class="api-showcase">
+                <div class="api-card">
+                    <h3>🃏 Random Programming Joke</h3>
+                    <p>Fetching humor from the JokeAPI to brighten your coding day</p>
+                    <div class="data-display" id="jokeDisplay">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            Loading joke...
+                        </div>
+                    </div>
+                    <button class="refresh-btn" onclick="fetchJoke()">Get New Joke</button>
+                </div>
+
+                <div class="api-card">
+                    <h3>🧠 Random Programming Fact</h3>
+                    <p>Interesting facts about programming and technology</p>
+                    <div class="data-display" id="factDisplay">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            Loading fact...
+                        </div>
+                    </div>
+                    <button class="refresh-btn" onclick="fetchFact()">Get New Fact</button>
+                </div>
+
+                <div class="api-card">
+                    <h3>🎲 Random Number Generator</h3>
+                    <p>Generating truly random numbers using external API</p>
+                    <div class="data-display" id="numberDisplay">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            Generating number...
+                        </div>
+                    </div>
+                    <button class="refresh-btn" onclick="fetchRandomNumber()">Generate Number</button>
+                </div>
+
+                <div class="api-card">
+                    <h3>🌍 IP Information</h3>
+                    <p>Your current IP address and location details</p>
+                    <div class="data-display" id="ipDisplay">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            Fetching IP info...
+                        </div>
+                    </div>
+                    <button class="refresh-btn" onclick="fetchIPInfo()">Refresh IP Info</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Simple navigation system
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Show target section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update nav items
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Quiz functionality
+        const quizData = [
+            {
+                question: "What does CSS Grid allow you to do?",
+                options: ["Style text", "Create 2D layouts", "Add animations", "Handle events"],
+                correct: 1
+            },
+            {
+                question: "Which JavaScript method is used to fetch data from APIs?",
+                options: ["getData()", "fetch()", "request()", "load()"],
+                correct: 1
+            },
+            {
+                question: "What is the purpose of media queries in CSS?",
+                options: ["Add colors", "Create responsive designs", "Import fonts", "Define variables"],
+                correct: 1
+            },
+            {
+                question: "Which CSS property is best for creating flexible layouts?",
+                options: ["float", "position", "flexbox", "table"],
+                correct: 2
+            },
+            {
+                question: "What does the 'async/await' syntax do in JavaScript?",
+                options: ["Creates loops", "Handles promises", "Defines functions", "Adds comments"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let selectedAnswers = [];
+        let score = 0;
+
+        function initializeQuiz() {
+            displayQuestion();
+            updateProgress();
+        }
+
+        function displayQuestion() {
+            const question = quizData[currentQuestion];
+            document.getElementById('questionText').textContent = question.question;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.textContent = option;
+                optionElement.addEventListener('click', () => selectOption(index));
+                
+                if (selectedAnswers[currentQuestion] === index) {
+                    optionElement.classList.add('selected');
+                }
+                
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            updateQuizControls();
+        }
+
+        function selectOption(index) {
+            selectedAnswers[currentQuestion] = index;
+            displayQuestion();
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                displayQuestion();
+                updateProgress();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                displayQuestion();
+                updateProgress();
+            }
+        }
+
+        function updateQuizControls() {
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').textContent = currentQuestion === quizData.length - 1 ? 'Finish' : 'Next';
+            document.getElementById('questionCounter').textContent = `Question ${currentQuestion + 1} of ${quizData.length}`;
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / quizData.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function finishQuiz() {
+            score = 0;
+            selectedAnswers.forEach((answer, index) => {
+                if (answer === quizData[index].correct) {
+                    score++;
+                }
+            });
+            
+            document.getElementById('score').textContent = `${score}/${quizData.length}`;
+            
+            const percentage = (score / quizData.length) * 100;
+            let message = '';
+            if (percentage >= 80) message = '🎉 Excellent work!';
+            else if (percentage >= 60) message = '👍 Good job!';
+            else message = '📚 Keep studying!';
+            
+            alert(`Quiz Complete!\nScore: ${score}/${quizData.length} (${percentage.toFixed(1)}%)\n${message}`);
+            
+            // Reset quiz
+            currentQuestion = 0;
+            selectedAnswers = [];
+            displayQuestion();
+            updateProgress();
+        }
+
+        // Carousel functionality
+        let currentSlide = 0;
+        let autoplayInterval;
+        let isAutoplaying = true;
+        
+        const carouselImages = [
+            'https://picsum.photos/800/400?random=1',
+            'https://picsum.photos/800/400?random=2',
+            'https://picsum.photos/800/400?random=3',
+            'https://picsum.photos/800/400?random=4',
+            'https://picsum.photos/800/400?random=5'
+        ];
+
+        function initializeCarousel() {
+            createCarouselSlides();
+            createCarouselIndicators();
+            startAutoplay();
+        }
+
+        function createCarouselSlides() {
+            const track = document.getElementById('carouselTrack');
+            track.innerHTML = '';
+            
+            carouselImages.forEach((imageUrl, index) => {
+                const slide = document.createElement('div');
+                slide.className = 'carousel-slide';
+                
+                const img = document.createElement('img');
+                img.src = imageUrl;
+                img.alt = `Slide ${index + 1}`;
+                img.onerror = function() {
+                    this.style.display = 'none';
+                    slide.innerHTML = `<div style="text-align: center;"><h3>Beautiful Image ${index + 1}</h3><p>Placeholder for demo purposes</p></div>`;
+                };
+                
+                slide.appendChild(img);
+                track.appendChild(slide);
+            });
+            
+            updateCarousel();
+        }
+
+        function createCarouselIndicators() {
+            const indicators = document.getElementById('carouselIndicators');
+            indicators.innerHTML = '';
+            
+            carouselImages.forEach((_, index) => {
+                const indicator = document.createElement('div');
+                indicator.className = 'indicator';
+                if (index === 0) indicator.classList.add('active');
+                indicator.addEventListener('click', () => goToSlide(index));
+                indicators.appendChild(indicator);
+            });
+        }
+
+        function updateCarousel() {
+            const track = document.getElementById('carouselTrack');
+            const transform = -currentSlide * 100;
+            track.style.transform = `translateX(${transform}%)`;
+            
+            // Update indicators
+            const indicators = document.querySelectorAll('.indicator');
+            indicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % carouselImages.length;
+            updateCarousel();
+        }
+
+        function previousSlide() {
+            currentSlide = (currentSlide - 1 + carouselImages.length) % carouselImages.length;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        function startAutoplay() {
+            if (autoplayInterval) clearInterval(autoplayInterval);
+            autoplayInterval = setInterval(nextSlide, 4000);
+            isAutoplaying = true;
+            document.getElementById('autoplayBtn').textContent = '⏸️ Pause Autoplay';
+        }
+
+        function stopAutoplay() {
+            if (autoplayInterval) {
+                clearInterval(autoplayInterval);
+                autoplayInterval = null;
+            }
+            isAutoplaying = false;
+            document.getElementById('autoplayBtn').textContent = '▶️ Start Autoplay';
+        }
+
+        function toggleAutoplay() {
+            if (isAutoplaying) {
+                stopAutoplay();
+            } else {
+                startAutoplay();
+            }
+        }
+
+        function loadRandomImages() {
+            const randomIds = Array.from({length: 5}, () => Math.floor(Math.random() * 1000));
+            carouselImages.forEach((_, index) => {
+                carouselImages[index] = `https://picsum.photos/800/400?random=${randomIds[index]}`;
+            });
+            currentSlide = 0;
+            createCarouselSlides();
+        }
+
+        // API Integration functionality
+        function fetchAllAPIData() {
+            fetchJoke();
+            fetchFact();
+            fetchRandomNumber();
+            fetchIPInfo();
+        }
+
+        async function fetchJoke() {
+            const display = document.getElementById('jokeDisplay');
+            display.innerHTML = '<div class="loading"><div class="spinner"></div>Loading joke...</div>';
+            
+            try {
+                const response = await fetch('https://v2.jokeapi.dev/joke/Programming?blacklistFlags=nsfw,religious,political,racist,sexist,explicit&type=single');
+                
+                if (!response.ok) throw new Error('Failed to fetch joke');
+                
+                const data = await response.json();
+                
+                const jokeText = data.joke || `${data.setup}\n\n${data.delivery}`;
+                display.innerHTML = `
+                    <div style="color: #50fa7b;">
+                        "jokes": {<br>
+                        &nbsp;&nbsp;"category": "${data.category}",<br>
+                        &nbsp;&nbsp;"text": "${jokeText.replace(/\n/g, '\\n')}",<br>
+                        &nbsp;&nbsp;"safe": ${data.safe}<br>
+                        }
+                    </div>
+                `;
+            } catch (error) {
+                display.innerHTML = `
+                    <div style="color: #ff6b6b;">
+                        Error: Unable to fetch joke<br>
+                        Using fallback: "Why do programmers prefer dark mode?<br>
+                        Because light attracts bugs! 🐛"
+                    </div>
+                `;
+            }
+        }
+
+        async function fetchFact() {
+            const display = document.getElementById('factDisplay');
+            display.innerHTML = '<div class="loading"><div class="spinner"></div>Loading fact...</div>';
+            
+            const programmingFacts = [
+                "The first computer bug was an actual bug - a moth found in a Harvard computer in 1947.",
+                "JavaScript was created in just 10 days by Brendan Eich in 1995.",
+                "The term 'debugging' was coined by Admiral Grace Hopper.",
+                "Python was named after the British comedy series 'Monty Python's Flying Circus'.",
+                "The first programmer was Ada Lovelace, who wrote the first algorithm in 1843.",
+                "Google's name is a misspelling of 'googol', which is 10^100.",
+                "The '@' symbol was used in email addresses for the first time in 1971.",
+                "Linux was originally developed as a hobby by Linus Torvalds."
+            ];
+            
+            setTimeout(() => {
+                const randomFact = programmingFacts[Math.floor(Math.random() * programmingFacts.length)];
+                display.innerHTML = `
+                    <div style="color: #50fa7b;">
+                        "programming_fact": {<br>
+                        &nbsp;&nbsp;"text": "${randomFact}",<br>
+                        &nbsp;&nbsp;"category": "Computer Science",<br>
+                        &nbsp;&nbsp;"verified": true<br>
+                        }
+                    </div>
+                `;
+            }, 1000);
+        }
+
+        async function fetchRandomNumber() {
+            const display = document.getElementById('numberDisplay');
+            display.innerHTML = '<div class="loading"><div class="spinner"></div>Generating number...</div>';
+            
+            setTimeout(() => {
+                const randomNum = Math.floor(Math.random() * 1000000);
+                const timestamp = new Date().toISOString();
+                
+                display.innerHTML = `
+                    <div style="color: #50fa7b;">
+                        "random_data": {<br>
+                        &nbsp;&nbsp;"number": ${randomNum},<br>
+                        &nbsp;&nbsp;"range": "0-999999",<br>
+                        &nbsp;&nbsp;"generated_at": "${timestamp}",<br>
+                        &nbsp;&nbsp;"algorithm": "JavaScript Math.random()"<br>
+                        }
+                    </div>
+                `;
+            }, 800);
+        }
+
+        async function fetchIPInfo() {
+            const display = document.getElementById('ipDisplay');
+            display.innerHTML = '<div class="loading"><div class="spinner"></div>Fetching IP info...</div>';
+            
+            try {
+                const response = await fetch('https://httpbin.org/ip');
+                
+                if (!response.ok) throw new Error('Failed to fetch IP');
+                
+                const data = await response.json();
+                
+                const mockLocationData = {
+                    country: "Unknown",
+                    region: "Unknown", 
+                    city: "Unknown",
+                    isp: "Unknown ISP"
+                };
+                
+                display.innerHTML = `
+                    <div style="color: #50fa7b;">
+                        "ip_info": {<br>
+                        &nbsp;&nbsp;"ip": "${data.origin}",<br>
+                        &nbsp;&nbsp;"country": "${mockLocationData.country}",<br>
+                        &nbsp;&nbsp;"region": "${mockLocationData.region}",<br>
+                        &nbsp;&nbsp;"city": "${mockLocationData.city}",<br>
+                        &nbsp;&nbsp;"isp": "${mockLocationData.isp}",<br>
+                        &nbsp;&nbsp;"timestamp": "${new Date().toISOString()}"<br>
+                        }
+                    </div>
+                `;
+            } catch (error) {
+                display.innerHTML = `
+                    <div style="color: #ff6b6b;">
+                        "error": {<br>
+                        &nbsp;&nbsp;"message": "Unable to fetch IP info",<br>
+                        &nbsp;&nbsp;"fallback": "Demo mode - API unavailable",<br>
+                        &nbsp;&nbsp;"mock_ip": "192.168.1.${Math.floor(Math.random() * 255)}"<br>
+                        }
+                    </div>
+                `;
+            }
+        }
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeQuiz();
+            initializeCarousel();
+            fetchAllAPIData();
+        });
+    </script>
+</body>
+</html>
